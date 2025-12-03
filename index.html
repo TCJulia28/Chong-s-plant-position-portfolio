@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chong's Planet - Vibe Coding Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ===== PLANET CONTAINER ===== */
+        .planet-container {
+            position: relative;
+            width: 450px;
+            height: 450px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ===== THE PLANET ===== */
+        .planet {
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d4a5ff 0%, #b8d4ff 50%, #ffd4e5 100%);
+            box-shadow:
+                0 20px 60px rgba(138, 107, 255, 0.4),
+                inset -10px -10px 30px rgba(138, 107, 255, 0.3),
+                inset 10px 10px 30px rgba(255, 255, 255, 0.5);
+            position: relative;
+            animation: rotate 60s linear infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Planet rotation animation */
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ===== PLANET NAME ===== */
+        .planet-name {
+            font-size: 36px;
+            font-weight: 700;
+            color: #fff;
+            text-shadow:
+                0 4px 15px rgba(138, 107, 255, 0.6),
+                0 0 30px rgba(255, 255, 255, 0.5);
+            z-index: 5;
+            pointer-events: none;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Floating animation for planet name */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* ===== MARKERS ON THE PLANET ===== */
+        .marker {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff 0%, #ffd4e5 50%, #d4a5ff 100%);
+            box-shadow:
+                0 0 15px rgba(255, 255, 255, 0.8),
+                0 0 30px rgba(212, 165, 255, 0.6);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            z-index: 10;
+        }
+
+        .marker:hover {
+            transform: scale(1.5);
+            box-shadow:
+                0 0 25px rgba(255, 255, 255, 1),
+                0 0 50px rgba(212, 165, 255, 0.9),
+                0 0 70px rgba(255, 212, 229, 0.7);
+        }
+
+        /* Marker positioning around the planet - evenly distributed */
+        .marker:nth-child(2) { /* Marker 1 - Top */
+            top: 8%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .marker:nth-child(3) { /* Marker 2 - Top Right */
+            top: 20%;
+            right: 15%;
+        }
+
+        .marker:nth-child(4) { /* Marker 3 - Bottom Right */
+            bottom: 20%;
+            right: 15%;
+        }
+
+        .marker:nth-child(5) { /* Marker 4 - Bottom */
+            bottom: 8%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .marker:nth-child(6) { /* Marker 5 - Bottom Left */
+            bottom: 20%;
+            left: 15%;
+        }
+
+        .marker:nth-child(7) { /* Marker 6 - Top Left */
+            top: 20%;
+            left: 15%;
+        }
+
+        /* ===== MARKER LABELS USING ::after PSEUDO-ELEMENTS ===== */
+        /* Labels are added via CSS pseudo-elements so marker positions remain unchanged */
+        /* Each label uses counter-rotation to stay readable while planet rotates */
+
+        .marker::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.85);
+            color: #7b5cb8;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            pointer-events: none;
+            box-shadow: 0 2px 10px rgba(138, 107, 255, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            backdrop-filter: blur(5px);
+            z-index: 20;
+        }
+
+        /* Show labels on hover */
+        .marker:hover::after {
+            opacity: 1;
+        }
+
+        /* Marker 1 - Top: "My Position" */
+        .marker:nth-child(2)::after {
+            content: 'My Position';
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px) rotate(-60deg);
+            transform-origin: center;
+        }
+
+        /* Marker 2 - Top Right: "What I Stand For" */
+        .marker:nth-child(3)::after {
+            content: 'What I Stand For';
+            left: 100%;
+            top: 50%;
+            transform: translateX(8px) translateY(-50%) rotate(-60deg);
+            transform-origin: left center;
+        }
+
+        /* Marker 3 - Bottom Right: "Evidence 1: Music Therapy" */
+        .marker:nth-child(4)::after {
+            content: 'Evidence 1: Music Therapy';
+            left: 100%;
+            top: 50%;
+            transform: translateX(8px) translateY(-50%) rotate(-60deg);
+            transform-origin: left center;
+        }
+
+        /* Marker 4 - Bottom: "Evidence 2: Transaction Tracker" */
+        .marker:nth-child(5)::after {
+            content: 'Evidence 2: Transaction Tracker';
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(8px) rotate(-60deg);
+            transform-origin: center;
+        }
+
+        /* Marker 5 - Bottom Left: "Evidence 3: Heartbeat Game" */
+        .marker:nth-child(6)::after {
+            content: 'Evidence 3: Heartbeat Game';
+            right: 100%;
+            top: 50%;
+            transform: translateX(-8px) translateY(-50%) rotate(-60deg);
+            transform-origin: right center;
+        }
+
+        /* Marker 6 - Top Left: "Evidence from Readings" */
+        .marker:nth-child(7)::after {
+            content: 'Evidence from Readings';
+            right: 100%;
+            top: 50%;
+            transform: translateX(-8px) translateY(-50%) rotate(-60deg);
+            transform-origin: right center;
+        }
+
+        /* ===== MODAL / CARD OVERLAY ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ===== MODAL CARD ===== */
+        .modal-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f0ff 100%);
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 650px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow:
+                0 30px 80px rgba(138, 107, 255, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.8);
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* ===== CLOSE BUTTON ===== */
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d4a5ff 0%, #ffd4e5 100%);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            color: #fff;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(138, 107, 255, 0.3);
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: 0 6px 20px rgba(138, 107, 255, 0.5);
+        }
+
+        /* ===== MODAL CONTENT ===== */
+        .modal-card h2 {
+            color: #7b5cb8;
+            margin-bottom: 25px;
+            font-weight: 700;
+            font-size: 30px;
+            line-height: 1.3;
+        }
+
+        .modal-card p {
+            color: #5a4a7a;
+            line-height: 1.9;
+            margin-bottom: 18px;
+            font-size: 16px;
+        }
+
+        .modal-card ul {
+            margin-left: 20px;
+            margin-bottom: 18px;
+            color: #5a4a7a;
+            line-height: 1.9;
+        }
+
+        .modal-card li {
+            margin-bottom: 10px;
+        }
+
+        .modal-card strong {
+            color: #7b5cb8;
+            font-weight: 600;
+        }
+
+        /* ===== PAGE TITLE ===== */
+        .page-title {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 48px;
+            font-weight: 700;
+            text-shadow: 0 4px 15px rgba(138, 107, 255, 0.5);
+            z-index: 5;
+            text-align: center;
+            animation: titleGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% {
+                text-shadow: 0 4px 15px rgba(138, 107, 255, 0.5);
+            }
+            50% {
+                text-shadow: 0 4px 25px rgba(138, 107, 255, 0.8), 0 0 40px rgba(255, 255, 255, 0.6);
+            }
+        }
+
+        .page-subtitle {
+            position: absolute;
+            top: 115px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 18px;
+            font-weight: 300;
+            text-shadow: 0 2px 10px rgba(138, 107, 255, 0.4);
+            z-index: 5;
+            text-align: center;
+        }
+
+        /* ===== MOBILE RESPONSIVENESS ===== */
+        @media (max-width: 768px) {
+            .planet-container {
+                width: 320px;
+                height: 320px;
+            }
+
+            .planet {
+                width: 300px;
+                height: 300px;
+            }
+
+            .planet-name {
+                font-size: 28px;
+            }
+
+            .page-title {
+                font-size: 36px;
+                top: 30px;
+            }
+
+            .page-subtitle {
+                font-size: 16px;
+                top: 80px;
+            }
+
+            .modal-card {
+                padding: 30px;
+                max-width: 95%;
+            }
+
+            .modal-card h2 {
+                font-size: 24px;
+            }
+
+            .modal-card p {
+                font-size: 15px;
+            }
+
+            .marker {
+                width: 18px;
+                height: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .planet-container {
+                width: 260px;
+                height: 260px;
+            }
+
+            .planet {
+                width: 240px;
+                height: 240px;
+            }
+
+            .planet-name {
+                font-size: 22px;
+            }
+
+            .page-title {
+                font-size: 30px;
+                top: 20px;
+            }
+
+            .page-subtitle {
+                font-size: 14px;
+                top: 65px;
+            }
+
+            .marker {
+                width: 16px;
+                height: 16px;
+            }
+        }
+
+        /* ===== SCROLLBAR STYLING ===== */
+        .modal-card::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .modal-card::-webkit-scrollbar-track {
+            background: rgba(212, 165, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .modal-card::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #d4a5ff 0%, #ffd4e5 100%);
+            border-radius: 10px;
+        }
+
+        .modal-card::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #c493ff 0%, #ffbad4 100%);
+        }
+
+        /* ===== CONTINUE/SYNTHESIS BUTTON ===== */
+        .continue-btn {
+            position: fixed;
+            bottom: 50px;
+            right: 50px;
+            padding: 20px 50px;
+            background: linear-gradient(135deg, #d4a5ff 0%, #ffd4e5 100%);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-size: 24px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(138, 107, 255, 0.5);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .continue-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(138, 107, 255, 0.7);
+        }
+
+        .continue-btn:active {
+            transform: translateY(-2px);
+        }
+
+        /* Synthesis overlay */
+        .synthesis-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .synthesis-overlay.show {
+            display: flex;
+        }
+
+        /* Synthesis content container */
+        .synthesis-content {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f0ff 100%);
+            border-radius: 25px;
+            padding: 50px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow:
+                0 30px 80px rgba(138, 107, 255, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.8);
+            animation: slideUp 0.4s ease;
+        }
+
+        .synthesis-content h2 {
+            color: #7b5cb8;
+            margin-bottom: 25px;
+            font-weight: 700;
+            font-size: 36px;
+            text-align: center;
+        }
+
+        .synthesis-content p {
+            color: #5a4a7a;
+            line-height: 1.9;
+            margin-bottom: 20px;
+            font-size: 17px;
+        }
+
+        /* Continue button inside synthesis */
+        .synthesis-content .continue-btn-inside {
+            display: block;
+            margin: 30px auto 0;
+            padding: 18px 45px;
+            background: linear-gradient(135deg, #d4a5ff 0%, #ffd4e5 100%);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-size: 22px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(138, 107, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .synthesis-content .continue-btn-inside:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(138, 107, 255, 0.6);
+        }
+
+        /* Thank you overlay */
+        .thank-you-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .thank-you-overlay.show {
+            display: flex;
+        }
+
+        /* Thank you message container */
+        .thank-you-message {
+            text-align: center;
+            animation: popOut 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .thank-you-message h1 {
+            font-size: 120px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 30px;
+            text-shadow:
+                0 0 20px rgba(255, 255, 255, 0.8),
+                0 0 40px rgba(212, 165, 255, 0.6),
+                0 0 60px rgba(255, 212, 229, 0.4);
+            animation: glow 1.5s ease-in-out infinite;
+        }
+
+        .thank-you-message p {
+            font-size: 28px;
+            color: #fff;
+            font-weight: 400;
+            line-height: 1.6;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        @keyframes popOut {
+            0% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow:
+                    0 0 20px rgba(255, 255, 255, 0.8),
+                    0 0 40px rgba(212, 165, 255, 0.6),
+                    0 0 60px rgba(255, 212, 229, 0.4);
+            }
+            50% {
+                text-shadow:
+                    0 0 30px rgba(255, 255, 255, 1),
+                    0 0 60px rgba(212, 165, 255, 0.9),
+                    0 0 90px rgba(255, 212, 229, 0.7);
+            }
+        }
+
+        /* Firework particles */
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: fireworkExplosion 1.5s ease-out forwards;
+        }
+
+        @keyframes fireworkExplosion {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        /* Mobile responsiveness for button and labels */
+        @media (max-width: 768px) {
+            .continue-btn {
+                bottom: 30px;
+                right: 30px;
+                padding: 16px 35px;
+                font-size: 20px;
+            }
+
+            .synthesis-content {
+                padding: 35px;
+            }
+
+            .synthesis-content h2 {
+                font-size: 28px;
+            }
+
+            .synthesis-content p {
+                font-size: 15px;
+            }
+
+            .synthesis-content .continue-btn-inside {
+                padding: 14px 35px;
+                font-size: 18px;
+            }
+
+            .thank-you-message h1 {
+                font-size: 60px;
+            }
+
+            .thank-you-message p {
+                font-size: 20px;
+                padding: 0 20px;
+            }
+
+            /* Make labels smaller on mobile */
+            .marker::after {
+                font-size: 11px;
+                padding: 4px 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .continue-btn {
+                bottom: 20px;
+                right: 20px;
+                padding: 14px 30px;
+                font-size: 18px;
+            }
+
+            .synthesis-content {
+                padding: 25px;
+            }
+
+            .synthesis-content h2 {
+                font-size: 24px;
+            }
+
+            .synthesis-content p {
+                font-size: 14px;
+            }
+
+            .thank-you-message h1 {
+                font-size: 48px;
+            }
+
+            .thank-you-message p {
+                font-size: 18px;
+            }
+
+            /* Even smaller on very small screens */
+            .marker::after {
+                font-size: 10px;
+                padding: 3px 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page Title -->
+    <h1 class="page-title">Chong's Planet</h1>
+    <p class="page-subtitle">Explore my Vibe Coding journey through AI and creativity</p>
+
+    <!-- Planet Container -->
+    <div class="planet-container">
+        <div class="planet">
+            <!-- Planet Name in Center -->
+            <div class="planet-name">Chong's Planet</div>
+
+            <!-- 6 Clickable Markers -->
+            <!-- Labels are now added via CSS ::after pseudo-elements -->
+            <!-- This keeps marker positions unchanged while adding text labels -->
+            <div class="marker" data-modal="modal-1"></div>
+            <div class="marker" data-modal="modal-2"></div>
+            <div class="marker" data-modal="modal-3"></div>
+            <div class="marker" data-modal="modal-4"></div>
+            <div class="marker" data-modal="modal-5"></div>
+            <div class="marker" data-modal="modal-6"></div>
+        </div>
+    </div>
+
+    <!-- Modal 1: My Position -->
+    <div class="modal-overlay" id="modal-1">
+        <div class="modal-card">
+            <button class="close-btn">&times;</button>
+            <h2>My Position</h2>
+            <p>
+                AI cannot replace human creativity, but it dramatically accelerates how quickly I can turn ideas into reality.
+                It gives me confidence, sparks new directions, and removes technical barriers, but it still requires human
+                refinement, judgment, and vision.
+            </p>
+            <p>
+                Before this course, I didn't know there were so many AI tools capable of producing music, images, animations,
+                interfaces, and even full apps. After six weeks of making and experimenting, I realized AI can make my ideas
+                into a website fast and does not require lots of time or technical skills (like coding). AI lets me develop
+                concepts quickly.
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal 2: What I Stand For -->
+    <div class="modal-overlay" id="modal-2">
+        <div class="modal-card">
+            <button class="close-btn">&times;</button>
+            <h2>What I Stand For</h2>
+            <p>
+                AI is not an all-powerful creator. It is an amplifier.
+            </p>
+            <p>
+                It speeds up the early stages of ideation and prototyping and lowers the barrier to entry for complex
+                creative tasks. It gives me more creative directions than I could find alone.
+            </p>
+            <p>
+                But it cannot fully execute my vision; it still requires my taste, correction, iteration, and judgment.
+            </p>
+            <p>
+                <strong>My stance:</strong> AI helps me get from idea to prototype very fast, but the final quality still
+                depends on me. Humans remain the designers, editors, and meaning-makers.
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal 3: Evidence 1 - Music Therapy Website -->
+    <div class="modal-overlay" id="modal-3">
+        <div class="modal-card">
+            <button class="close-btn">&times;</button>
+            <h2>Evidence 1 — Music Therapy Website</h2>
+            <p>
+                In Week 1, it was my first time using Claude to build a complete music therapy website, even though I had
+                no coding background. What surprised me was how quickly the AI turned my ideas into a functioning prototype
+                with layout, colors, images, and even an interactive melody feature. Each time I updated the prompt, the
+                design got closer to what I imagined.
+            </p>
+            <p>
+                <strong>This showed me:</strong>
+            </p>
+            <ul>
+                <li>AI dramatically lowers technical barriers.</li>
+                <li>It can turn abstract ideas into real prototypes extremely fast.</li>
+                <li>But I still needed to refine colors, structure, and story.</li>
+            </ul>
+            <p>
+                This was the first moment I felt, "AI can help me create things I never thought I could."
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal 4: Evidence 2 - Transaction Tracker -->
+    <div class="modal-overlay" id="modal-4">
+        <div class="modal-card">
+            <button class="close-btn">&times;</button>
+            <h2>Evidence 2 — Transaction Tracker</h2>
+            <p>
+                My transaction tracker underwent multiple iterations, progressing from a basic manual form to a more
+                advanced tool that could read receipts and accept voice input. AI generated the structure quickly, but
+                the voice feature was inaccurate, and publishing the website required many steps.
+            </p>
+            <p>
+                <strong>This taught me:</strong>
+            </p>
+            <ul>
+                <li>AI execution is not 100% accurate.</li>
+                <li>It requires much debugging, judgment, and design sense.</li>
+                <li>Human oversight is essential for real-world usability.</li>
+            </ul>
+            <p>
+                It shifted my view from "AI can do everything" to "AI can generate my ideas, but I should be the one
+                who creates the project."
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal 5: Evidence 3 - Heartbeat Wonderland Game -->
+    <div class="modal-overlay" id="modal-5">
+        <div class="modal-card">
+            <button class="close-btn">&times;</button>
+            <h2>Evidence 3 — Heartbeat Wonderland Game</h2>
+            <p>
+                When building a music and rhythm-healing game, Claude struggled with creating music and implementing
+                gameplay logic. The first version was unplayable and made no musical sense. Even after revising prompts,
+                AI produced images and UI pieces but couldn't design a coherent, intuitive rhythm system. I ultimately
+                had to redesign the gameplay structure myself.
+            </p>
+            <p>
+                <strong>This revealed:</strong>
+            </p>
+            <ul>
+                <li>AI cannot replace human creativity, intuition, or emotional intelligence.</li>
+                <li>It only creates the starting points, not finished creative products.</li>
+                <li>Human decisions remain central. AI is a collaborator, partner, but not a creator.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Modal 6: Readings Reflection -->
+    <div class="modal-overlay" id="modal-6">
+        <div class="modal-card">
+            <button class="close-btn">&times;</button>
+            <h2>Evidence from the Readings</h2>
+            <p>
+                <strong>Turing</strong> talks about the idea of the "child machine," meaning AI is not born as a perfect
+                adult. It needs training, feedback, and guidance to become better. This connects directly to my experience
+                in this course. When I built my websites and games, Claude never got things right on the first try. I had
+                to explain, adjust the prompt, and fix the details. Turing helps me understand that this is normal; AI needs
+                human direction. This reading supports my position that AI can help with ideas and speed, but humans still
+                guide the whole process.
+            </p>
+            <p>
+                <strong>Dreyfus</strong> says that humans use intuition, experience, and "feel," which are difficult for
+                computers to copy. Many things we do every day are not based on clear rules. This made a lot of sense when
+                I worked on the heartbeat rhythm game. Claude could create buttons and images, but it could not understand
+                rhythm or emotional flow. These things are natural for humans but extremely hard for AI. This supports my
+                belief that AI cannot replace human creativity or intuition.
+            </p>
+            <p>
+                <strong>Crawford</strong> says AI is not just technology. It is connected to people, society, and the world
+                around us. AI systems do not understand emotions or human experiences the way we do. This reading helped me
+                see why my AI projects (especially the rhythm game and music therapy ideas) still needed so much of my judgment.
+                The AI could build the basic layout or structure, but it could not understand the "feeling" of music or emotion.
+                AI is a tool made by humans, and it always needs human values, decisions, and corrections because we created the AI.
+            </p>
+        </div>
+    </div>
+
+    <!-- Synthesis Button -->
+    <button class="continue-btn" id="synthesisBtn">Synthesis</button>
+
+    <!-- Synthesis Overlay (hidden initially) -->
+    <div class="synthesis-overlay" id="synthesisOverlay">
+        <div class="synthesis-content">
+            <h2>Synthesis</h2>
+            <p>
+                Across six weeks, my projects and the readings shaped my position in similar ways.
+                My experiments showed me that AI can give me fast ideas, prototypes, and new directions,
+                but it always needs my correction and creative decisions. The readings helped me understand
+                why this happens.
+            </p>
+            <p>
+                Turing made me see that AI needs guidance and feedback, just like when I had to fix Claude's
+                mistakes in my websites and games. Crawford helped me realize that AI does not understand emotions
+                or human experiences, which is why the rhythm game never felt natural. Dreyfus explained the limits
+                of AI intuition, which I experienced when Claude could not understand musical timing or "feeling."
+            </p>
+            <p>
+                Putting them together, I learned that AI is a strong collaborator that expands my creativity,
+                but it cannot replace human intuition, judgment, or emotional sense. AI can start the work,
+                but humans finish it. This is why I see AI as an amplifier, not a creator.
+            </p>
+            <button class="continue-btn-inside" id="continueBtn">Continue</button>
+        </div>
+    </div>
+
+    <!-- Thank You Overlay (hidden initially) -->
+    <div class="thank-you-overlay" id="thankYouOverlay">
+        <div class="thank-you-message">
+            <h1>Thank You!</h1>
+            <p>This is my first coding class,<br>and it's my favorite class.</p>
+        </div>
+    </div>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // ===== MODAL FUNCTIONALITY =====
+
+        // Get all markers
+        const markers = document.querySelectorAll('.marker');
+
+        // Get all modal overlays
+        const modals = document.querySelectorAll('.modal-overlay');
+
+        // Get all close buttons
+        const closeBtns = document.querySelectorAll('.close-btn');
+
+        // Add click event to each marker
+        markers.forEach(marker => {
+            marker.addEventListener('click', (e) => {
+                // Prevent event from bubbling
+                e.stopPropagation();
+
+                // Get the modal ID from data attribute
+                const modalId = marker.getAttribute('data-modal');
+
+                // Get the corresponding modal
+                const modal = document.getElementById(modalId);
+
+                // Show the modal
+                if (modal) {
+                    modal.classList.add('active');
+                }
+            });
+        });
+
+        // Add click event to each close button
+        closeBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                // Find the parent modal overlay
+                const modal = btn.closest('.modal-overlay');
+
+                // Hide the modal
+                if (modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        // Close modal when clicking on overlay (outside the card)
+        modals.forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                // Only close if clicking on the overlay itself, not the card
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                modals.forEach(modal => {
+                    modal.classList.remove('active');
+                });
+            }
+        });
+
+        // ===== OPTIONAL: Add subtle parallax effect to planet on mouse move =====
+        const planetContainer = document.querySelector('.planet-container');
+
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 15;
+            const y = (e.clientY / window.innerHeight - 0.5) * 15;
+
+            planetContainer.style.transform = `translate(${x}px, ${y}px)`;
+        });
+
+        // ===== SYNTHESIS BUTTON FUNCTIONALITY =====
+        const synthesisBtn = document.getElementById('synthesisBtn');
+        const synthesisOverlay = document.getElementById('synthesisOverlay');
+        const continueBtn = document.getElementById('continueBtn');
+        const thankYouOverlay = document.getElementById('thankYouOverlay');
+
+        // Show synthesis overlay when synthesis button is clicked
+        synthesisBtn.addEventListener('click', () => {
+            synthesisOverlay.classList.add('show');
+        });
+
+        // Function to create fireworks
+        function createFirework(x, y) {
+            const colors = ['#d4a5ff', '#ffd4e5', '#b8d4ff', '#fff', '#ffb3d9', '#c9b3ff'];
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+
+                const angle = (Math.PI * 2 * i) / particleCount;
+                const velocity = 100 + Math.random() * 100;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                firework.style.setProperty('--tx', tx + 'px');
+                firework.style.setProperty('--ty', ty + 'px');
+
+                thankYouOverlay.appendChild(firework);
+
+                setTimeout(() => {
+                    firework.remove();
+                }, 1500);
+            }
+        }
+
+        // Function to create multiple random fireworks
+        function launchFireworks() {
+            const fireworksCount = 8;
+
+            for (let i = 0; i < fireworksCount; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    createFirework(x, y);
+                }, i * 200);
+            }
+        }
+
+        // Continue button inside synthesis overlay
+        continueBtn.addEventListener('click', () => {
+            // Hide the synthesis overlay
+            synthesisOverlay.classList.remove('show');
+
+            // Show the thank you overlay
+            thankYouOverlay.classList.add('show');
+
+            // Launch fireworks after a short delay
+            setTimeout(() => {
+                launchFireworks();
+
+                // Continue launching fireworks every 2 seconds
+                setInterval(launchFireworks, 2000);
+            }, 400);
+        });
+    </script>
+</body>
+</html>
